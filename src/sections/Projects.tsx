@@ -22,11 +22,11 @@ export function Projects() {
             <Reveal
               key={project.id}
               delay={index * 0.06}
-              className={project.featured ? "lg:col-span-2" : undefined}
+              className={project.featured ? "lg:col-span-2" : ""}
             >
               <ProjectCard
                 project={project}
-                featured={project.featured}
+                featured={project.featured ?? false}
                 onOpen={() => setActive(project)}
               />
             </Reveal>
