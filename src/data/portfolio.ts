@@ -14,9 +14,12 @@ export const profile = {
   availability: "Available for opportunities",
   email: "muhammadadnan5456@gmail.com",
   phone: "+92 317 5959854",
-  // TODO: replace with your real profile URLs
-  github: "https://github.com/muhammadadnan",
-  linkedin: "https://www.linkedin.com/in/muhammadadnan",
+  greeting: "Hi, I am Muhammad Adnan",
+  github: "https://github.com/EngrMuhammadAdnan",
+  githubHandle: "github.com/EngrMuhammadAdnan",
+  linkedin: "https://www.linkedin.com/in/it-muhammad-adnan/",
+  linkedinHandle: "linkedin.com/in/it-muhammad-adnan",
+  cv: "https://drive.google.com/file/d/1Z7KXAxQn-ti8q3cfOj544mHArT4pOtll/view?usp=drive_link",
   location: "Peshawar, Pakistan",
 };
 
@@ -129,7 +132,7 @@ export const projects: Project[] = [
     approach:
       "Built natively in Kotlin with a Jetpack Compose UI, using Android's Wi-Fi Direct APIs for peer discovery, connection handling and message transport, with state-driven UI for connection status.",
     featured: true,
-    github: "https://github.com/muhammadadnan",
+    github: "https://github.com/EngrMuhammadAdnan",
     accent: "primary",
   },
   {
@@ -154,7 +157,7 @@ export const projects: Project[] = [
       "Documents are parsed, chunked and embedded into a vector database; user questions are matched semantically and the retrieved context is passed to an LLM to produce grounded answers.",
     approach:
       "Python pipeline orchestrated with LangChain and LangGraph: document loaders, text splitting, embedding generation, vector similarity retrieval and a stateful question-answering graph.",
-    github: "https://github.com/muhammadadnan",
+    github: "https://github.com/EngrMuhammadAdnan",
     accent: "primary",
   },
   {
@@ -178,7 +181,7 @@ export const projects: Project[] = [
       "A single Flutter application for products, pricing, invoicing and inventory, with AI-assisted sales recommendations and stock insights on top of the recorded data.",
     approach:
       "Cross-platform Flutter app with a structured local/remote data layer, reusable invoice components and an AI recommendation layer driven by sales and stock records.",
-    github: "https://github.com/muhammadadnan",
+    github: "https://github.com/EngrMuhammadAdnan",
     accent: "accent",
   },
   {
@@ -201,7 +204,7 @@ export const projects: Project[] = [
       "Products are scanned via QR/barcode, stored locally on the device, and invoices are printed directly to a Bluetooth thermal printer.",
     approach:
       "Flutter app combining camera-based scanning, an offline-first local database and Bluetooth printer integration with a compact, one-handed UI.",
-    github: "https://github.com/muhammadadnan",
+    github: "https://github.com/EngrMuhammadAdnan",
     accent: "accent",
   },
 ];
@@ -272,9 +275,17 @@ export const education = [
 ];
 
 export const certifications = [
-  { title: "Generative AI: Enhance your Data Analytics Career", issuer: "IBM" },
-  { title: "Technical Support Fundamentals", issuer: "Google" },
-  { title: "DevOps on AWS", issuer: "AWS" },
+  {
+    title: "Generative AI: Enhance your Data Analytics Career",
+    issuer: "IBM",
+    logo: "https://cdn.simpleicons.org/ibm/0F62FE",
+  },
+  {
+    title: "Technical Support Fundamentals",
+    issuer: "Google",
+    logo: "https://cdn.simpleicons.org/google/4285F4",
+  },
+  { title: "DevOps on AWS", issuer: "AWS", logo: "https://cdn.simpleicons.org/amazonwebservices/FF9900" },
 ];
 
 export const achievement = {

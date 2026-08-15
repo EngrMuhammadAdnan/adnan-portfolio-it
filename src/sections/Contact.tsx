@@ -89,13 +89,13 @@ export function Contact() {
               {
                 Icon: Linkedin,
                 label: "LinkedIn",
-                value: "linkedin.com/in/muhammadadnan",
+                value: profile.linkedinHandle,
                 href: profile.linkedin,
               },
               {
                 Icon: Github,
                 label: "GitHub",
-                value: "github.com/muhammadadnan",
+                value: profile.githubHandle,
                 href: profile.github,
               },
               { Icon: MapPin, label: "Location", value: profile.location, href: "" },
