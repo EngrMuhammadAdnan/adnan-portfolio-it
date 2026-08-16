@@ -40,8 +40,15 @@ export function Education() {
                   variants={staggerItem}
                   className="glass-panel card-hover flex items-start gap-4 rounded-2xl p-5"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-surface-2 text-primary">
-                    <Award className="size-4" aria-hidden />
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 p-2">
+                    <img
+                      src={cert.logo}
+                      alt={`${cert.issuer} logo`}
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      className="size-full object-contain"
+                    />
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold">{cert.title}</h3>
@@ -49,6 +56,7 @@ export function Education() {
                       {cert.issuer}
                     </p>
                   </div>
+
                 </motion.div>
               ))}
             </StaggerGroup>
