@@ -19,7 +19,7 @@ export const profile = {
   githubHandle: "github.com/EngrMuhammadAdnan",
   linkedin: "https://www.linkedin.com/in/it-muhammad-adnan/",
   linkedinHandle: "linkedin.com/in/it-muhammad-adnan",
-  cv: "https://drive.google.com/file/d/1Z7KXAxQn-ti8q3cfOj544mHArT4pOtll/view?usp=drive_link",
+  cv: "https://drive.google.com/file/d/1faoRvDsuSLPFtdVm5Y_vYhlU1_dFZPNn/view?usp=sharing",
   location: "Peshawar, Pakistan",
 };
 
