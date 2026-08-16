@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
+import { IntroOverlay } from "@/components/IntroOverlay";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
@@ -49,6 +50,10 @@ export const Route = createFileRoute("/")({
           telephone: "+92 317 5959854",
           address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressCountry: "PK" },
           alumniOf: "CECOS University of IT & Emerging Science, Peshawar",
+          sameAs: [
+            "https://www.linkedin.com/in/it-muhammad-adnan/",
+            "https://github.com/EngrMuhammadAdnan",
+          ],
           knowsAbout: [
             "Retrieval-Augmented Generation",
             "LangChain",
@@ -67,6 +72,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="relative min-h-screen">
+      <IntroOverlay />
       <ScrollProgress />
       <CustomCursor />
       <Navbar />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 import adnanAsset from "@/assets/adnan.jpg.asset.json";
 
@@ -87,6 +87,16 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href={profile.cv}
+            target="_blank"
+            rel="noreferrer noopener"
+            data-cursor-label="CV"
+            className="hidden items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary md:inline-flex"
+          >
+            <Download className="size-3.5" aria-hidden />
+            CV
+          </a>
           <button
             onClick={() => go("contact")}
             data-cursor-label="Hire"
