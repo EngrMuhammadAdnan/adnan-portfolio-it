@@ -44,13 +44,20 @@ export function Navbar() {
           className="group flex items-center gap-3"
           aria-label="Muhammad Adnan — back to top"
         >
-          <span className="grid size-9 place-items-center rounded-lg border border-primary/40 bg-primary/10 font-display text-sm font-bold text-primary transition-colors group-hover:bg-primary/20">
-            {profile.initials}
+          <span className="grid size-9 place-items-center overflow-hidden rounded-full border border-primary/40 bg-primary/10 transition-colors group-hover:border-primary/70">
+            <img
+              src={adnanAsset.url}
+              alt="Muhammad Adnan"
+              width={36}
+              height={36}
+              className="size-full object-cover"
+            />
           </span>
           <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">
             {profile.name}
           </span>
         </button>
+
 
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
