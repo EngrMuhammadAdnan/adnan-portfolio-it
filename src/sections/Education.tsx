@@ -41,15 +41,26 @@ export function Education() {
                   className="glass-panel card-hover flex items-start gap-4 rounded-2xl p-5"
                 >
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 p-2">
-                    <img
-                      src={cert.logo}
-                      alt={`${cert.issuer} logo`}
-                      width={28}
-                      height={28}
-                      loading="lazy"
-                      className="size-full object-contain"
-                    />
+                    {"logo" in cert && cert.logo ? (
+                      <img
+                        src={cert.logo}
+                        alt={`${cert.issuer} logo`}
+                        width={28}
+                        height={28}
+                        loading="lazy"
+                        className={
+                          "monochrome" in cert && cert.monochrome
+                            ? "size-full object-contain brightness-0 invert"
+                            : "size-full object-contain"
+                        }
+                      />
+                    ) : (
+                      <span className="font-display text-[13px] font-bold tracking-tight text-primary">
+                        {"wordmark" in cert ? cert.wordmark : cert.issuer}
+                      </span>
+                    )}
                   </span>
+
                   <div>
                     <h3 className="text-sm font-semibold">{cert.title}</h3>
                     <p className="mt-1 font-mono text-[11px] text-muted-foreground">
