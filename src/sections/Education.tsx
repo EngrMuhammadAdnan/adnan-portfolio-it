@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Award, GraduationCap, Trophy } from "lucide-react";
+import { GraduationCap, Trophy } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal, StaggerGroup, staggerItem } from "@/components/Reveal";
 import { achievement, certifications, education } from "@/data/portfolio";
