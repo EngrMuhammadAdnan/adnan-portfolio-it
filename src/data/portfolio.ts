@@ -278,14 +278,19 @@ export const certifications = [
   {
     title: "Generative AI: Enhance your Data Analytics Career",
     issuer: "IBM",
-    logo: "https://cdn.simpleicons.org/ibm/0F62FE",
+    wordmark: "IBM",
   },
   {
     title: "Technical Support Fundamentals",
     issuer: "Google",
     logo: "https://cdn.simpleicons.org/google/4285F4",
   },
-  { title: "DevOps on AWS", issuer: "AWS", logo: "https://cdn.simpleicons.org/amazonwebservices/FF9900" },
+  {
+    title: "DevOps on AWS",
+    issuer: "AWS",
+    logo: "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/amazonwebservices.svg",
+    monochrome: true,
+  },
 ];
 
 export const achievement = {
