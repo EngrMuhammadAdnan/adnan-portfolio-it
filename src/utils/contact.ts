@@ -2,17 +2,19 @@ import { z } from "zod";
 import { profile } from "@/data/portfolio";
 
 /**
- * Contact delivery configuration.
+ * Contact delivery via Web3Forms.
  *
- * Set VITE_FORMSPREE_ENDPOINT (e.g. https://formspree.io/f/xxxxxxx) — Formspree
- * delivers submissions straight to the inbox configured on the form. No private
- * key ever lives in this codebase; a Formspree endpoint is a public URL.
- *
- * Until it is configured, submissions fall back to a pre-filled email draft
- * addressed to the inbox below, so nothing is ever silently discarded.
+ * A Web3Forms access key is a public, publishable value — it is safe in the
+ * client bundle. Paste yours below (or set VITE_WEB3FORMS_KEY).
+ * Until it is set, submissions fall back to a pre-filled email draft so
+ * nothing is silently discarded.
  */
-export const FORMSPREE_ENDPOINT: string =
-  (import.meta.env["VITE_FORMSPREE_ENDPOINT"] as string | undefined) ?? "";
+const WEB3FORMS_KEY_FALLBACK = "";
+
+export const WEB3FORMS_ACCESS_KEY: string =
+  (import.meta.env["VITE_WEB3FORMS_KEY"] as string | undefined) || WEB3FORMS_KEY_FALLBACK;
+
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80, "Name is too long"),
@@ -30,20 +32,23 @@ export type ContactValues = z.infer<typeof contactSchema>;
 export type SendResult = { mode: "sent" | "mail-client" };
 
 export async function sendContactMessage(values: ContactValues): Promise<SendResult> {
-  if (FORMSPREE_ENDPOINT) {
-    const response = await fetch(FORMSPREE_ENDPOINT, {
+  if (WEB3FORMS_ACCESS_KEY) {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        from_name: values.name,
         name: values.name,
         email: values.email,
-        _replyto: values.email,
+        replyto: values.email,
         subject: values.subject,
         message: values.message,
       }),
     });
+    const payload = (await response.json().catch(() => null)) as { message?: string } | null;
     if (!response.ok) {
-      throw new Error("Message could not be delivered. Please try again.");
+      throw new Error(payload?.message ?? "Message could not be delivered. Please try again.");
     }
     return { mode: "sent" };
   }
