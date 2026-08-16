@@ -9,7 +9,7 @@ import { profile } from "@/data/portfolio";
  * Until it is set, submissions fall back to a pre-filled email draft so
  * nothing is silently discarded.
  */
-const WEB3FORMS_KEY_FALLBACK = "";
+const WEB3FORMS_KEY_FALLBACK = "5219a24a-0449-4815-a641-a7e7bf83ab73";
 
 export const WEB3FORMS_ACCESS_KEY: string =
   (import.meta.env["VITE_WEB3FORMS_KEY"] as string | undefined) || WEB3FORMS_KEY_FALLBACK;
