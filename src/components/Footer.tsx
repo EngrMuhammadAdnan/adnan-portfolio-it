@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
 export function Footer() {
@@ -17,6 +17,7 @@ export function Footer() {
             { href: profile.github, label: "GitHub", Icon: Github },
             { href: profile.linkedin, label: "LinkedIn", Icon: Linkedin },
             { href: `mailto:${profile.email}`, label: "Email", Icon: Mail },
+            { href: profile.cv, label: "Download CV", Icon: FileDown },
           ].map(({ href, label, Icon }) => (
             <a
               key={label}

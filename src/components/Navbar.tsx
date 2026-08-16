@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
+import adnanAsset from "@/assets/adnan.jpg.asset.json";
+
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 
@@ -44,13 +46,20 @@ export function Navbar() {
           className="group flex items-center gap-3"
           aria-label="Muhammad Adnan — back to top"
         >
-          <span className="grid size-9 place-items-center rounded-lg border border-primary/40 bg-primary/10 font-display text-sm font-bold text-primary transition-colors group-hover:bg-primary/20">
-            {profile.initials}
+          <span className="grid size-9 place-items-center overflow-hidden rounded-full border border-primary/40 bg-primary/10 transition-colors group-hover:border-primary/70">
+            <img
+              src={adnanAsset.url}
+              alt="Muhammad Adnan"
+              width={36}
+              height={36}
+              className="size-full object-cover"
+            />
           </span>
           <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">
             {profile.name}
           </span>
         </button>
+
 
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
@@ -78,6 +87,16 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href={profile.cv}
+            target="_blank"
+            rel="noreferrer noopener"
+            data-cursor-label="CV"
+            className="hidden items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary md:inline-flex"
+          >
+            <Download className="size-3.5" aria-hidden />
+            CV
+          </a>
           <button
             onClick={() => go("contact")}
             data-cursor-label="Hire"
