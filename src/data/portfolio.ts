@@ -132,7 +132,7 @@ export const projects: Project[] = [
     approach:
       "Built natively in Kotlin with a Jetpack Compose UI, using Android's Wi-Fi Direct APIs for peer discovery, connection handling and message transport, with state-driven UI for connection status.",
     featured: true,
-    github: "https://github.com/EngrMuhammadAdnan",
+    github: "https://github.com/EngrMuhammadAdnan/wilert",
     accent: "primary",
   },
   {
